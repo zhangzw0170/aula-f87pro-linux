@@ -1,13 +1,25 @@
 use super::i18n::t;
 pub fn media() -> [(&'static str, [u8; 4]); 7] {
     [
-        (t("Reproduzir / pausar", "Play / pause"), [2, 0, 0, 0xcd]),
-        (t("Parar", "Stop"), [2, 0, 0, 0xb7]),
-        (t("Faixa anterior", "Previous track"), [2, 0, 0, 0xb6]),
-        (t("Próxima faixa", "Next track"), [2, 0, 0, 0xb5]),
-        (t("Aumentar volume", "Volume up"), [2, 0, 0, 0xe9]),
-        (t("Diminuir volume", "Volume down"), [2, 0, 0, 0xea]),
-        (t("Silenciar", "Mute"), [2, 0, 0, 0xe2]),
+        (
+            t("Reproduzir / pausar", "Play / pause", "播放 / 暂停"),
+            [2, 0, 0, 0xcd],
+        ),
+        (t("Parar", "Stop", "停止"), [2, 0, 0, 0xb7]),
+        (
+            t("Faixa anterior", "Previous track", "上一曲"),
+            [2, 0, 0, 0xb6],
+        ),
+        (t("Próxima faixa", "Next track", "下一曲"), [2, 0, 0, 0xb5]),
+        (
+            t("Aumentar volume", "Volume up", "增大音量"),
+            [2, 0, 0, 0xe9],
+        ),
+        (
+            t("Diminuir volume", "Volume down", "减小音量"),
+            [2, 0, 0, 0xea],
+        ),
+        (t("Silenciar", "Mute", "静音"), [2, 0, 0, 0xe2]),
     ]
 }
 
@@ -83,10 +95,10 @@ pub fn keyboard_choices() -> Vec<(&'static str, [u8; 4])> {
 
 pub fn describe(code: [u8; 4]) -> String {
     if code == [0; 4] {
-        return t("Desativada", "Disabled").into();
+        return t("Desativada", "Disabled", "已禁用").into();
     }
     if code == [13, 0, 0, 0] {
-        return t("Função Fn", "Fn function").into();
+        return t("Função Fn", "Fn function", "Fn 功能").into();
     }
     if code[0] == 3 {
         return format!("Macro {}", u16::from(code[3]) + 1);
@@ -95,17 +107,22 @@ pub fn describe(code: [u8; 4]) -> String {
         return (*name).into();
     }
     if code[0] != 0 {
-        return t("Função específica do teclado", "Keyboard-specific function").into();
+        return t(
+            "Função específica do teclado",
+            "Keyboard-specific function",
+            "键盘专属功能",
+        )
+        .into();
     }
     let mut parts: Vec<String> = [
         (1, "Ctrl"),
         (2, "Shift"),
         (4, "Alt"),
         (8, "Super"),
-        (16, t("Ctrl direito", "Right Ctrl")),
-        (32, t("Shift direito", "Right Shift")),
-        (64, t("Alt direito", "Right Alt")),
-        (128, t("Super direito", "Right Super")),
+        (16, t("Ctrl direito", "Right Ctrl", "右 Ctrl")),
+        (32, t("Shift direito", "Right Shift", "右 Shift")),
+        (64, t("Alt direito", "Right Alt", "右 Alt")),
+        (128, t("Super direito", "Right Super", "右 Super")),
     ]
     .iter()
     .filter(|(bit, _)| code[1] & bit != 0)
@@ -117,11 +134,16 @@ pub fn describe(code: [u8; 4]) -> String {
                 .iter()
                 .find(|(name, _)| standard(name) == Some([0, 0, 0, hid]))
                 .map(|(name, _)| (*name).into())
-                .unwrap_or_else(|| t("Tecla especial", "Special key").into()),
+                .unwrap_or_else(|| t("Tecla especial", "Special key", "特殊键").into()),
         );
     }
     if parts.is_empty() {
-        t("Função específica do teclado", "Keyboard-specific function").into()
+        t(
+            "Função específica do teclado",
+            "Keyboard-specific function",
+            "键盘专属功能",
+        )
+        .into()
     } else {
         parts.join(" + ")
     }

@@ -48,6 +48,10 @@ def main():
                     "layers": [list((fixture / "f87pro-matrix-layer0.bin").read_bytes()) for _ in range(4)],
                     "macros": [0] * 4096}
         english = os.environ.get("F87_TEST_ENGLISH") == "1"
+        chinese = os.environ.get("F87_TEST_CHINESE") == "1"
+        # Chinese labels are narrower, moving the right-aligned Undo button.
+        undo_x = 805 if chinese else 700
+        portuguese = not (english or chinese)
         standard = os.environ.get("F87_TEST_STANDARD") == "1"
         if standard:
             # Synthetic F87 identity with shared-layout Pro fixtures, not an F87 capture.
@@ -76,7 +80,7 @@ def main():
         env["XDG_CONFIG_HOME"] = str(folder / "config")
         preference_file = folder / "config/aula-f87pro/settings.json"
         preference_file.parent.mkdir(parents=True)
-        preference_file.write_text(json.dumps({"english": english}))
+        preference_file.write_text(json.dumps({"language": "zh-CN"} if chinese else {"english": english}))
         with (ARTIFACTS / "gui-smoke.log").open("w") as log:
             app = subprocess.Popen([str(folder / "aula-f87pro-gui")], env=env, stdout=log, stderr=subprocess.STDOUT)
             try:
@@ -110,7 +114,7 @@ def main():
                         raise
                     subprocess.run(["xdotool", "windowfocus", dialog], check=True)
                     time.sleep(.3)
-                    if title.startswith(("Importar", "Import")):
+                    if title.startswith(("Importar", "Import", "导入")):
                         # The isolated Recent list contains the profile just exported by this test.
                         subprocess.run(["xdotool", "mousemove", "--window", dialog, "350", "88", "click", "--repeat", "2", "--delay", "100", "1"], check=True)
                     else:
@@ -139,11 +143,11 @@ def main():
                     key("space")
                     key("Home", "Down", "Down", "Down", "Return")
                     key("Escape")
-                    key("alt+i" if english else "alt+s")
+                    key("alt+i" if not portuguese else "alt+s")
                     key("space")
                     key("Home", *(["Down"] * 7), "Return")
                     key("Escape")
-                    key("alt+e" if english else "alt+a")
+                    key("alt+e" if not portuguese else "alt+a")
                     before = [json.loads(line) for line in (folder / "calls.jsonl").read_text().splitlines()]
                     assert sum(call[0] == "apply-state" for call in before) == previous_calls, "Settings wrote before Apply"
                     subprocess.run(["xdotool", "windowsize", window, "1080", "900"], check=True)
@@ -156,29 +160,32 @@ def main():
                     for i in range(128):
                         if i not in (3,22,24): assert changed["leds"][i] == original["leds"][i], i
                     assert changed["layers"] == original["layers"] and changed["macros"] == original["macros"]
-                    click(700, 860)
+                    click(undo_x, 860)
                     wait_calls("apply-state", previous_calls + 2)
                     assert json.loads((folder / "state.json").read_text()) == original
                     capture("gui-settings.png")
                     subprocess.run(["xdotool", "windowsize", window, "1080", "1400"], check=True)
                     time.sleep(.3)
-                    key("alt+s" if english else "alt+n")
+                    key("alt+s" if not portuguese else "alt+n")
                     autostart = folder / "config/autostart/io.github.aula_f87pro.Control.desktop"
                     if not autostart.exists(): key("space")
                     assert autostart.exists(), "Start at login was not saved"
-                    key("alt+s" if english else "alt+n")
+                    key("alt+s" if not portuguese else "alt+n")
                     if autostart.exists(): key("space")
                     assert not autostart.exists(), "Start at login was not disabled"
-                    key("alt+c" if english else "alt+f")
+                    key("alt+c" if not portuguese else "alt+f")
                     key("space")
                     key("End", "Return")
                     key("Escape")
                     assert json.loads(preference_file.read_text())["minimize_on_close"]
-                    key("alt+l" if english else "alt+i")
+                    key("alt+l" if not portuguese else "alt+i")
                     key("space")
-                    key("Home" if english else "End", "Return")
+                    if portuguese:
+                        key("Home", "Down", "Return")
+                    else:
+                        key("Home", "Return")
                     key("Escape")
-                    assert json.loads(preference_file.read_text())["english"] != english
+                    assert json.loads(preference_file.read_text())["language"] == ("pt" if not portuguese else "en")
                     click(1055, 27)
                     assert app.poll() is None, "Closing in minimize mode quit the application"
                     key("ctrl+q")
@@ -214,7 +221,7 @@ def main():
                 click(985, 860)
                 wait_calls("apply-state", 1)
                 assert json.loads((folder / "state.json").read_text())["leds"][10] == (17 if standard else 2)
-                click(700, 860)
+                click(undo_x, 860)
                 wait_calls("apply-state", 2)
                 assert json.loads((folder / "state.json").read_text()) == original
                 key("ctrl+2")
@@ -222,14 +229,14 @@ def main():
                 if radio:
                     key("ctrl+4")
                     capture("gui-radio-profiles.png")
-                    click(690, 359)  # Load RGB only from the USB profile, preserving radio flags and matrices.
+                    click(530 if chinese else 690, 359)  # Load RGB only from the USB profile, preserving radio flags and matrices.
                     click(985, 860)
                     wait_calls("apply-state", 3)
                     state = json.loads((folder / "state.json").read_text())
                     assert state["version"] == 2 and state["leds"][10] == 2 and state["leds"][14] == 1
                     assert state["layers"] == original["layers"] and state["macros"] == original["macros"]
                     capture("gui-radio-preview.png")
-                    click(700, 860)
+                    click(undo_x, 860)
                     wait_calls("apply-state", 4)
                     assert json.loads((folder / "state.json").read_text()) == original
                     key("ctrl+3")
@@ -260,19 +267,19 @@ def main():
                 assert json.loads(saved[0].read_text())["state"] == macro_state
                 time.sleep(.4)
                 capture("gui-profiles-final.png")
-                click(700, 860)
+                click(undo_x, 860)
                 wait_calls("apply-state", 4)
                 assert json.loads((folder / "state.json").read_text()) == original
                 click(110, 359)
                 click(985, 860)
                 wait_calls("apply-state", 5)
                 assert json.loads((folder / "state.json").read_text()) == macro_state
-                click(700, 860)
+                click(undo_x, 860)
                 wait_calls("apply-state", 6)
                 assert json.loads((folder / "state.json").read_text()) == original
                 exported = folder / "exported-profile.json"
-                click(405, 359)
-                choose_file("Export F87 Pro profile" if english else "Exportar perfil F87 Pro", exported)
+                click(308 if chinese else 405, 359)
+                choose_file("导出 F87 Pro 配置" if chinese else "Export F87 Pro profile" if english else "Exportar perfil F87 Pro", exported)
                 for _ in range(30):
                     if exported.exists():
                         break
@@ -284,8 +291,8 @@ def main():
                 imported["state"] = json.loads(json.dumps(macro_state))
                 imported["state"]["layers"][0][9 * 4:9 * 4 + 4] = [3, 2, 1, 0]
                 exported.write_text(json.dumps(imported))
-                click(245, 359)
-                choose_file("Import F87 Pro profile" if english else "Importar perfil F87 Pro", exported)
+                click(200 if chinese else 245, 359)
+                choose_file("导入 F87 Pro 配置" if chinese else "Import F87 Pro profile" if english else "Importar perfil F87 Pro", exported)
                 click(985, 860)
                 wait_calls("apply-state", 7)
                 assert json.loads((folder / "state.json").read_text()) == imported["state"]
@@ -294,7 +301,7 @@ def main():
                 key("ctrl+4")
                 imported_profiles = [json.loads(path.read_text()) for path in (folder / "data/aula-f87pro/profiles").glob("*.json")]
                 assert any(profile["name"] == imported_name and profile["state"] == imported["state"] for profile in imported_profiles)
-                click(700, 860)
+                click(undo_x, 860)
                 wait_calls("apply-state", 8)
                 assert json.loads((folder / "state.json").read_text()) == original
                 settings_check(8)

@@ -7,6 +7,7 @@ pub fn error_status(message: &str) -> (&'static str, bool) {
             t(
                 "Falha ao aplicar e recuperar o teclado. Conecte por USB, recarregue e restaure o backup indicado nos detalhes.",
                 "Failed to apply and recover the keyboard. Connect over USB, reload and restore the backup shown in the details.",
+                "应用更改和恢复键盘均失败。请通过 USB 连接并重新读取，再恢复详情中列出的备份。",
             ),
             true,
         )
@@ -15,6 +16,7 @@ pub fn error_status(message: &str) -> (&'static str, bool) {
             t(
                 "Não foi possível aplicar; o estado anterior foi restaurado. Suas edições locais foram mantidas.",
                 "Could not apply; the previous state was restored. Your local edits were preserved.",
+                "应用失败，已恢复之前的状态。已保留本地修改。",
             ),
             false,
         )
@@ -23,6 +25,7 @@ pub fn error_status(message: &str) -> (&'static str, bool) {
             t(
                 "O teclado mudou fora do app. Salve o rascunho como perfil e recarregue.",
                 "The keyboard changed outside the app. Save the draft as a profile and reload.",
+                "键盘配置已在应用外更改。请将草稿保存为配置，再重新读取。",
             ),
             true,
         )
@@ -31,6 +34,7 @@ pub fn error_status(message: &str) -> (&'static str, bool) {
             t(
                 "Sem permissão para acessar o teclado. Consulte os detalhes.",
                 "No permission to access the keyboard. See details.",
+                "没有访问键盘的权限。请查看详情。",
             ),
             false,
         )
@@ -39,6 +43,7 @@ pub fn error_status(message: &str) -> (&'static str, bool) {
             t(
                 "Não foi possível concluir. Nenhuma edição local foi descartada. Consulte os detalhes.",
                 "Could not complete the operation. No local edits were discarded. See details.",
+                "操作未完成。已保留所有本地修改。请查看详情。",
             ),
             false,
         )

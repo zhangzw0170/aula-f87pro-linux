@@ -1,3 +1,4 @@
+use super::i18n::Language;
 use super::profiles::atomic_write;
 use serde::{Deserialize, Serialize};
 use std::{
@@ -11,15 +12,24 @@ pub const AUTOSTART_FILE: &str = "io.github.aula_f87pro.Control.desktop";
 #[derive(Clone, Copy, Deserialize, Serialize)]
 #[serde(default, deny_unknown_fields)]
 pub struct Preferences {
-    pub english: bool,
+    #[serde(alias = "english", deserialize_with = "read_language")]
+    pub language: Language,
     pub minimize_on_close: bool,
 }
 
-fn locale_is_english(locale: &str) -> bool {
-    !locale
-        .split(['_', '-', '.', ':'])
-        .next()
-        .is_some_and(|language| language.eq_ignore_ascii_case("pt"))
+// Releases through 0.3.0 stored a boolean under "english".
+fn read_language<'de, D: serde::Deserializer<'de>>(d: D) -> Result<Language, D::Error> {
+    #[derive(Deserialize)]
+    #[serde(untagged)]
+    enum Stored {
+        Code(Language),
+        Legacy(bool),
+    }
+    Ok(match Stored::deserialize(d)? {
+        Stored::Code(language) => language,
+        Stored::Legacy(true) => Language::English,
+        Stored::Legacy(false) => Language::Portuguese,
+    })
 }
 
 impl Default for Preferences {
@@ -29,7 +39,7 @@ impl Default for Preferences {
             .find_map(|key| std::env::var(key).ok().filter(|value| !value.is_empty()))
             .unwrap_or_default();
         Self {
-            english: locale_is_english(&locale),
+            language: Language::from_locale(&locale),
             minimize_on_close: false,
         }
     }
@@ -113,20 +123,34 @@ mod tests {
         ));
         let file = root.join("aula-f87pro/settings.json");
         assert_eq!(
-            Preferences::load(&file).unwrap().english,
-            Preferences::default().english
+            Preferences::load(&file).unwrap().language,
+            Preferences::default().language
         );
-        assert!(!locale_is_english("pt_BR.UTF-8"));
-        assert!(!locale_is_english("pt-PT:en"));
-        assert!(locale_is_english("en_US.UTF-8"));
-        assert!(locale_is_english("C.UTF-8"));
+        for tag in ["pt_BR.UTF-8", "pt-PT:en"] {
+            assert_eq!(Language::from_locale(tag), Language::Portuguese);
+        }
+        for tag in ["en_US.UTF-8", "C.UTF-8", "zh_TW", "zh-Hant"] {
+            assert_eq!(Language::from_locale(tag), Language::English);
+        }
+        for tag in ["zh_CN.UTF-8", "zh-Hans:en", "zh_SG"] {
+            assert_eq!(Language::from_locale(tag), Language::SimplifiedChinese);
+        }
+        for (english, expected) in [(true, Language::English), (false, Language::Portuguese)] {
+            let old: Preferences = serde_json::from_value(
+                serde_json::json!({"english":english,"minimize_on_close":true}),
+            )
+            .unwrap();
+            assert_eq!(old.language, expected);
+            assert!(old.minimize_on_close);
+        }
         let settings = Preferences {
-            english: true,
+            language: Language::SimplifiedChinese,
             minimize_on_close: true,
         };
         settings.save(&file).unwrap();
         let read = Preferences::load(&file).unwrap();
-        assert!(read.english && read.minimize_on_close);
+        assert_eq!(read.language, Language::SimplifiedChinese);
+        assert!(read.minimize_on_close);
         fs::write(&file, br#"{"future":true}"#).unwrap();
         assert!(Preferences::load(&file).is_err());
         let exe = Path::new("/tmp/aula app/$special%\\\"/aula-f87pro-gui");

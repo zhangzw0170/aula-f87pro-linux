@@ -1,7 +1,7 @@
 # Development
 
 Linux x86_64, Rust ≥ 1.92, GTK4 ≥ 4.10, Python ≥ 3.11 and a C toolchain are required.
-The interface supports Portuguese and English; each README uses screenshots in its own language.
+The interface supports Portuguese, English and Simplified Chinese.
 
 Install build dependencies:
 
@@ -42,6 +42,7 @@ xvfb-run -a -s '-screen 0 1440x1600x24' env -u WAYLAND_DISPLAY GTK_THEME=Adwaita
 ```
 
 `F87_TEST_ENGLISH=1` tests the English interface.
+`F87_TEST_CHINESE=1` tests Simplified Chinese. Install a CJK font for readable screenshots.
 `F87_TEST_STANDARD=1` tests the standard F87 USB identity with synthetic shared-layout
 data. It is not a hardware capture or proof of physical F87 behavior.
 `F87_TEST_REDUCED_MOTION=1` checks that the preview stays still. These tests use
