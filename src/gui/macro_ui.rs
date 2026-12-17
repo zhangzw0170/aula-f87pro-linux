@@ -69,56 +69,98 @@ impl MacroEditor {
         let names = key_choices();
         let this = Rc::new(Self {
             widget: section(
-                t("Sequências de teclado", "Keyboard sequences", "按键序列"),
+                t(
+                    "Sequências de teclado",
+                    "Keyboard sequences",
+                    "按键序列",
+                    "按鍵序列",
+                ),
                 t(
                     "Adicione pressionamentos, liberações e intervalos. A macro precisa soltar todas as teclas antes de terminar.",
                     "Add key presses, releases and delays. The macro must release all keys before it ends.",
                     "添加按下、松开和延时事件。宏结束前必须松开所有按键。",
+                    "新增按下、鬆開和延遲事件。巨集結束前必須鬆開所有按鍵。",
                 ),
             ),
             editor: Rc::downgrade(editor),
-            slot: gtk::DropDown::from_strings(&[t("Nova macro", "New macro", "新建宏")]),
+            slot: gtk::DropDown::from_strings(&[t(
+                "Nova macro",
+                "New macro",
+                "新建宏",
+                "新增巨集",
+            )]),
             name: gtk::Entry::builder()
-                .placeholder_text(t("Nome da macro", "Macro name", "宏名称"))
+                .placeholder_text(t("Nome da macro", "Macro name", "宏名称", "巨集名稱"))
                 .max_length(30)
                 .build(),
             key: gtk::DropDown::from_strings(
                 &names.iter().map(|(name, _)| *name).collect::<Vec<_>>(),
             ),
             action: gtk::DropDown::from_strings(&[
-                t("Toque completo", "Full tap", "单击"),
-                t("Pressionar", "Press", "按下"),
-                t("Soltar", "Release", "松开"),
+                t("Toque completo", "Full tap", "单击", "點按"),
+                t("Pressionar", "Press", "按下", "按下"),
+                t("Soltar", "Release", "松开", "鬆開"),
             ]),
             delay: gtk::SpinButton::with_range(0.0, 1_048_575.0, 1.0),
             mode: gtk::DropDown::from_strings(&[
-                t("Repetir N vezes", "Repeat N times", "重复 N 次"),
-                t("Enquanto pressionada", "While held", "按住时循环"),
-                t("Alternar ao pressionar", "Toggle on press", "按下切换"),
+                t(
+                    "Repetir N vezes",
+                    "Repeat N times",
+                    "重复 N 次",
+                    "重複 N 次",
+                ),
+                t(
+                    "Enquanto pressionada",
+                    "While held",
+                    "按住时循环",
+                    "按住時迴圈",
+                ),
+                t(
+                    "Alternar ao pressionar",
+                    "Toggle on press",
+                    "按下切换",
+                    "按下切換",
+                ),
             ]),
             repeat: gtk::SpinButton::with_range(1.0, 255.0, 1.0),
             bind: gtk::CheckButton::with_label(t(
                 "Vincular à tecla selecionada",
                 "Bind to selected key",
                 "绑定到所选按键",
+                "綁定到所選按鍵",
             )),
             target: text("", "muted"),
             target_key: gtk::DropDown::from_strings(
                 &KEYS.iter().map(|(name, _)| *name).collect::<Vec<_>>(),
             ),
             target_layer: gtk::DropDown::from_strings(&[
-                t("Camada 0 — principal", "Layer 0 — main", "第 0 层 — 主层"),
-                t("Camada 1", "Layer 1", "第 1 层"),
-                t("Camada 2", "Layer 2", "第 2 层"),
-                t("Camada 3", "Layer 3", "第 3 层"),
+                t(
+                    "Camada 0 — principal",
+                    "Layer 0 — main",
+                    "第 0 层 — 主层",
+                    "第 0 層 — 主層",
+                ),
+                t("Camada 1", "Layer 1", "第 1 层", "第 1 層"),
+                t("Camada 2", "Layer 2", "第 2 层", "第 2 層"),
+                t("Camada 3", "Layer 3", "第 3 层", "第 3 層"),
             ]),
             memory: text(
-                t("Aguardando leitura…", "Waiting to read…", "等待读取…"),
+                t(
+                    "Aguardando leitura…",
+                    "Waiting to read…",
+                    "等待读取…",
+                    "等待讀取…",
+                ),
                 "muted",
             ),
             warning: text("", "pending-text"),
             list: gtk::Box::new(gtk::Orientation::Vertical, 6),
-            prepare: gtk::Button::with_label(t("Preparar macro", "Prepare macro", "暂存宏")),
+            prepare: gtk::Button::with_label(t(
+                "Preparar macro",
+                "Prepare macro",
+                "暂存宏",
+                "暫存巨集",
+            )),
             events: RefCell::new(Vec::new()),
             buffer: RefCell::new(Vec::new()),
             blobs: RefCell::new(Vec::new()),
@@ -139,12 +181,14 @@ impl MacroEditor {
                 "Macro para editar",
                 "Macro to edit",
                 "要编辑的宏",
+                "要編輯的巨集",
             ))]);
         this.name
             .update_property(&[gtk::accessible::Property::Label(t(
                 "Nome da macro",
                 "Macro name",
                 "宏名称",
+                "巨集名稱",
             ))]);
         top.append(&this.slot);
         top.append(&this.name);
@@ -153,12 +197,20 @@ impl MacroEditor {
         let row = gtk::Box::new(gtk::Orientation::Horizontal, 10);
         for (caption, widget) in [
             (
-                t("Tecla", "Key", "按键"),
+                t("Tecla", "Key", "按键", "按鍵"),
                 this.key.upcast_ref::<gtk::Widget>(),
             ),
-            (t("Evento", "Event", "事件"), this.action.upcast_ref()),
             (
-                t("Intervalo (ms)", "Delay (ms)", "延时（毫秒）"),
+                t("Evento", "Event", "事件", "事件"),
+                this.action.upcast_ref(),
+            ),
+            (
+                t(
+                    "Intervalo (ms)",
+                    "Delay (ms)",
+                    "延时（毫秒）",
+                    "延遲（毫秒）",
+                ),
                 this.delay.upcast_ref(),
             ),
         ] {
@@ -169,7 +221,8 @@ impl MacroEditor {
             column.append(widget);
             row.append(&column);
         }
-        let add = gtk::Button::with_label(t("Adicionar evento", "Add event", "添加事件"));
+        let add =
+            gtk::Button::with_label(t("Adicionar evento", "Add event", "添加事件", "新增事件"));
         row.append(&add);
         this.widget.append(&row);
         let scroll = gtk::ScrolledWindow::builder()
@@ -186,12 +239,14 @@ impl MacroEditor {
                 "Modo de repetição",
                 "Playback mode",
                 "播放模式",
+                "播放模式",
             ))]);
         this.repeat
             .update_property(&[gtk::accessible::Property::Label(t(
                 "Número de repetições",
                 "Repeat count",
                 "重复次数",
+                "重複次數",
             ))]);
         playback.append(&this.mode);
         playback.append(&this.repeat);
@@ -204,12 +259,14 @@ impl MacroEditor {
                 "Tecla de destino da macro",
                 "Macro target key",
                 "宏绑定按键",
+                "巨集綁定按鍵",
             ))]);
         this.target_layer
             .update_property(&[gtk::accessible::Property::Label(t(
                 "Camada de destino da macro",
                 "Macro target layer",
                 "宏绑定层",
+                "巨集綁定層",
             ))]);
         target.append(&this.target_key);
         target.append(&this.target_layer);
@@ -223,6 +280,7 @@ impl MacroEditor {
             "Descartar edição da macro",
             "Discard macro edit",
             "放弃宏修改",
+            "放棄巨集修改",
         ));
         actions.append(&discard);
         actions.append(&this.prepare);
@@ -238,6 +296,7 @@ impl MacroEditor {
                         "Prepare ou descarte a edição atual antes de trocar de macro.",
                         "Prepare or discard the current edit before switching macros.",
                         "切换宏前，请暂存或放弃当前修改。",
+                        "切換巨集前，請暫存或放棄目前修改。",
                     ));
                 } else {
                     m.select();
@@ -302,6 +361,7 @@ impl MacroEditor {
             "Destino: {} · camada {}",
             "Target: {} · layer {}",
             "目标：{} · 第 {} 层",
+            "目標：{} · 第 {} 層",
             KEYS[usize::from(target.1) - 1].0,
             target.0
         ));
@@ -362,8 +422,9 @@ impl MacroEditor {
                 "Macros preservadas · edição disponível por cabo USB.",
                 "Macros preserved · editing available over USB cable.",
                 "已保留宏 · 使用 USB 线连接后可编辑。",
+                "已保留巨集 · 使用 USB 線連線後可編輯。",
             ));
-            self.warning.set_text(t("O receptor permite ler apenas parte da memória. Conecte por cabo para editar macros com backup completo.", "The receiver can only read part of the memory. Connect by cable to edit macros with a complete backup.", "接收器只能读取部分存储内容。请使用 USB 线连接，以便完整备份并编辑宏。"));
+            self.warning.set_text(t("O receptor permite ler apenas parte da memória. Conecte por cabo para editar macros com backup completo.", "The receiver can only read part of the memory. Connect by cable to edit macros with a complete backup.", "接收器只能读取部分存储内容。请使用 USB 线连接，以便完整备份并编辑宏。", "接收器只能讀取部分儲存內容。請使用 USB 線連線，以便完整備份並編輯巨集。"));
             return;
         }
         let destination = self.target_selection();
@@ -397,26 +458,28 @@ impl MacroEditor {
                                     "{} · outros eventos (preservada)",
                                     "{} · other events (preserved)",
                                     "{} · 其他事件（已保留）",
+                                    "{} · 其他事件（已保留）",
                                     i + 1
                                 )
                             })
                     })
                     .collect();
-                names.push(t("Nova macro", "New macro", "新建宏").into());
+                names.push(t("Nova macro", "New macro", "新建宏", "新增巨集").into());
                 self.slot.set_model(Some(&gtk::StringList::new(
                     &names.iter().map(String::as_str).collect::<Vec<_>>(),
                 )));
                 self.slot.set_selected(index.min(blobs.len() as u32));
                 let used = blobs.len() * 4 + blobs.iter().map(Vec::len).sum::<usize>();
                 let noun = if blobs.len() == 1 {
-                    t("macro", "macro", "个宏")
+                    t("macro", "macro", "个宏", "個巨集")
                 } else {
-                    t("macros", "macros", "个宏")
+                    t("macros", "macros", "个宏", "個巨集")
                 };
                 self.memory.set_text(&tf!(
                     "{} {noun} · {used} de 4096 bytes utilizados",
                     "{} {noun} · {used} of 4096 bytes used",
                     "{} {noun} · 已用 {used} / 4096 字节",
+                    "{} {noun} · 已用 {used} / 4096 位元組",
                     blobs.len()
                 ));
                 self.blobs.replace(blobs);
@@ -424,7 +487,7 @@ impl MacroEditor {
                 if !unprepared {
                     self.select();
                 } else {
-                    self.warning.set_text(t("A edição local foi preservada. Prepare ou descarte antes de trocar de macro.", "The local edit was preserved. Prepare or discard it before switching macros.", "已保留本地修改。切换宏前，请暂存或放弃修改。"));
+                    self.warning.set_text(t("A edição local foi preservada. Prepare ou descarte antes de trocar de macro.", "The local edit was preserved. Prepare or discard it before switching macros.", "已保留本地修改。切换宏前，请暂存或放弃修改。", "已保留本機修改。切換巨集前，請暫存或放棄修改。"));
                 }
                 if target_changed || binding_changed {
                     self.update_target();
@@ -435,6 +498,7 @@ impl MacroEditor {
                     "Formato de macros não reconhecido. O conteúdo será preservado.",
                     "Unrecognized macro format. Its contents will be preserved.",
                     "无法识别宏格式。将保留原有内容。",
+                    "無法辨識巨集格式。將保留原有內容。",
                 ));
                 self.prepare.set_sensitive(false);
             }
@@ -466,7 +530,7 @@ impl MacroEditor {
             Err(_) => {
                 self.initial.replace(None);
                 self.last_slot.set(self.slot.selected());
-                self.warning.set_text(t("Esta macro contém eventos ainda não editáveis. Ela será mantida sem alterações.", "This macro contains events that cannot be edited yet. It will be kept unchanged.", "此宏包含暂不支持编辑的事件，将保持原样。"));
+                self.warning.set_text(t("Esta macro contém eventos ainda não editáveis. Ela será mantida sem alterações.", "This macro contains events that cannot be edited yet. It will be kept unchanged.", "此宏包含暂不支持编辑的事件，将保持原样。", "此巨集包含暫不支援編輯的事件，將保持原樣。"));
                 self.prepare.set_sensitive(false);
             }
         }
@@ -481,6 +545,7 @@ impl MacroEditor {
                 "Limite de eventos atingido.",
                 "Event limit reached.",
                 "事件数量已达上限。",
+                "事件數量已達上限。",
             ));
             return;
         }
@@ -509,14 +574,15 @@ impl MacroEditor {
             let row = gtk::Box::new(gtk::Orientation::Horizontal, 8);
             row.append(&text(&format!("{:02}", i + 1), "muted"));
             let action = gtk::DropDown::from_strings(&[
-                t("Pressionar", "Press", "按下"),
-                t("Soltar", "Release", "松开"),
+                t("Pressionar", "Press", "按下", "按下"),
+                t("Soltar", "Release", "松开", "鬆開"),
             ]);
             action.set_selected(u32::from(!event.pressed));
             action.update_property(&[gtk::accessible::Property::Label(t(
                 "Ação do evento",
                 "Event action",
                 "事件动作",
+                "事件動作",
             ))]);
             let key = gtk::DropDown::from_strings(
                 &choices.iter().map(|(name, _)| *name).collect::<Vec<_>>(),
@@ -532,6 +598,7 @@ impl MacroEditor {
                 "Tecla do evento",
                 "Event key",
                 "事件按键",
+                "事件按鍵",
             ))]);
             let delay = gtk::SpinButton::with_range(0.0, 1_048_575.0, 1.0);
             delay.set_value(f64::from(event.delay_ms));
@@ -539,6 +606,7 @@ impl MacroEditor {
                 "Intervalo do evento em milissegundos",
                 "Event delay in milliseconds",
                 "事件延时（毫秒）",
+                "事件延遲（毫秒）",
             ))]);
             let m = self.clone();
             action.connect_selected_notify(move |value| {
@@ -569,17 +637,27 @@ impl MacroEditor {
             for (icon, label, direction) in [
                 (
                     "go-up-symbolic",
-                    t("Mover evento para cima", "Move event up", "上移事件"),
+                    t(
+                        "Mover evento para cima",
+                        "Move event up",
+                        "上移事件",
+                        "上移事件",
+                    ),
                     -1,
                 ),
                 (
                     "go-down-symbolic",
-                    t("Mover evento para baixo", "Move event down", "下移事件"),
+                    t(
+                        "Mover evento para baixo",
+                        "Move event down",
+                        "下移事件",
+                        "下移事件",
+                    ),
                     1,
                 ),
                 (
                     "edit-delete-symbolic",
-                    t("Remover evento", "Remove event", "删除事件"),
+                    t("Remover evento", "Remove event", "删除事件", "刪除事件"),
                     0,
                 ),
             ] {
@@ -611,6 +689,7 @@ impl MacroEditor {
                     "A sequência está vazia. Adicione o primeiro evento acima.",
                     "The sequence is empty. Add the first event above.",
                     "序列为空。请在上方添加第一个事件。",
+                    "序列為空。請在上方新增第一個事件。",
                 ),
                 "muted",
             ));
@@ -628,6 +707,7 @@ impl MacroEditor {
                     "Leia o teclado primeiro.",
                     "Read the keyboard first.",
                     "请先读取键盘。",
+                    "請先讀取鍵盤。",
                 ))
             })?;
             let buffer = draft.macros.as_slice().try_into().map_err(|_| {
@@ -635,6 +715,7 @@ impl MacroEditor {
                     "Buffer de macros inválido.",
                     "Invalid macro buffer.",
                     "宏缓冲区无效。",
+                    "巨集緩衝區無效。",
                 ))
             })?;
             let definition = MacroDefinition {
@@ -674,17 +755,18 @@ impl MacroEditor {
                     "Macro preparada no rascunho. Revise e aplique para gravar no teclado.",
                     "Macro prepared in the draft. Review and apply to write it to the keyboard.",
                     "宏已暂存到草稿。请核对后应用，写入键盘。",
+                    "巨集已暫存到草稿。請核對後套用，寫入鍵盤。",
                 ));
             }
             Err(error) => {
                 self.warning.set_text(
                     if error.to_string().contains("paired") || error.to_string().contains("release")
                     {
-                        t("Cada tecla pressionada precisa ser solta, sem pressionamentos duplicados.", "Every pressed key must be released, without duplicate presses.", "每个按下的键都必须松开，松开前不能重复按下。")
+                        t("Cada tecla pressionada precisa ser solta, sem pressionamentos duplicados.", "Every pressed key must be released, without duplicate presses.", "每个按下的键都必须松开，松开前不能重复按下。", "每個按下的鍵都必須鬆開，鬆開前不能重複按下。")
                     } else if error.to_string().contains("full") {
-                        t("Memória de macros cheia. Encurte a sequência.", "Macro memory full. Shorten the sequence.", "宏存储空间已满。请缩短序列。")
+                        t("Memória de macros cheia. Encurte a sequência.", "Macro memory full. Shorten the sequence.", "宏存储空间已满。请缩短序列。", "巨集儲存空間已滿。請縮短序列。")
                     } else {
-                        t("Não foi possível preparar a macro. Verifique nome, eventos e intervalos.", "Could not prepare the macro. Check its name, events and delays.", "无法暂存宏。请检查名称、事件和延时。")
+                        t("Não foi possível preparar a macro. Verifique nome, eventos e intervalos.", "Could not prepare the macro. Check its name, events and delays.", "无法暂存宏。请检查名称、事件和延时。", "無法暫存巨集。請檢查名稱、事件和延遲。")
                     },
                 );
                 editor.error(error);

@@ -129,11 +129,14 @@ mod tests {
         for tag in ["pt_BR.UTF-8", "pt-PT:en"] {
             assert_eq!(Language::from_locale(tag), Language::Portuguese);
         }
-        for tag in ["en_US.UTF-8", "C.UTF-8", "zh_TW", "zh-Hant"] {
+        for tag in ["en_US.UTF-8", "C.UTF-8"] {
             assert_eq!(Language::from_locale(tag), Language::English);
         }
-        for tag in ["zh_CN.UTF-8", "zh-Hans:en", "zh_SG"] {
+        for tag in ["zh_CN.UTF-8", "zh-Hans:en", "zh_SG", "zh-Hans-HK"] {
             assert_eq!(Language::from_locale(tag), Language::SimplifiedChinese);
+        }
+        for tag in ["zh_TW.UTF-8", "zh-Hant", "zh-Hant-CN", "zh_HK:en", "zh_MO"] {
+            assert_eq!(Language::from_locale(tag), Language::TraditionalChinese);
         }
         for (english, expected) in [(true, Language::English), (false, Language::Portuguese)] {
             let old: Preferences = serde_json::from_value(
@@ -143,14 +146,16 @@ mod tests {
             assert_eq!(old.language, expected);
             assert!(old.minimize_on_close);
         }
-        let settings = Preferences {
-            language: Language::SimplifiedChinese,
-            minimize_on_close: true,
-        };
-        settings.save(&file).unwrap();
-        let read = Preferences::load(&file).unwrap();
-        assert_eq!(read.language, Language::SimplifiedChinese);
-        assert!(read.minimize_on_close);
+        for language in Language::ALL {
+            let settings = Preferences {
+                language,
+                minimize_on_close: true,
+            };
+            settings.save(&file).unwrap();
+            let read = Preferences::load(&file).unwrap();
+            assert_eq!(read.language, language);
+            assert!(read.minimize_on_close);
+        }
         fs::write(&file, br#"{"future":true}"#).unwrap();
         assert!(Preferences::load(&file).is_err());
         let exe = Path::new("/tmp/aula app/$special%\\\"/aula-f87pro-gui");

@@ -8,6 +8,7 @@ pub fn error_status(message: &str) -> (&'static str, bool) {
                 "Falha ao aplicar e recuperar o teclado. Conecte por USB, recarregue e restaure o backup indicado nos detalhes.",
                 "Failed to apply and recover the keyboard. Connect over USB, reload and restore the backup shown in the details.",
                 "应用更改和恢复键盘均失败。请通过 USB 连接并重新读取，再恢复详情中列出的备份。",
+                "套用變更和還原鍵盤均失敗。請透過 USB 連線並重新讀取，再還原詳細資訊中列出的備份。",
             ),
             true,
         )
@@ -17,6 +18,7 @@ pub fn error_status(message: &str) -> (&'static str, bool) {
                 "Não foi possível aplicar; o estado anterior foi restaurado. Suas edições locais foram mantidas.",
                 "Could not apply; the previous state was restored. Your local edits were preserved.",
                 "应用失败，已恢复之前的状态。已保留本地修改。",
+                "套用失敗，已還原之前的狀態。已保留本機修改。",
             ),
             false,
         )
@@ -26,6 +28,7 @@ pub fn error_status(message: &str) -> (&'static str, bool) {
                 "O teclado mudou fora do app. Salve o rascunho como perfil e recarregue.",
                 "The keyboard changed outside the app. Save the draft as a profile and reload.",
                 "键盘配置已在应用外更改。请将草稿保存为配置，再重新读取。",
+                "鍵盤設定檔已在程式外變更。請將草稿儲存為設定檔，再重新讀取。",
             ),
             true,
         )
@@ -35,6 +38,7 @@ pub fn error_status(message: &str) -> (&'static str, bool) {
                 "Sem permissão para acessar o teclado. Consulte os detalhes.",
                 "No permission to access the keyboard. See details.",
                 "没有访问键盘的权限。请查看详情。",
+                "沒有存取鍵盤的權限。請檢視詳細資訊。",
             ),
             false,
         )
@@ -44,6 +48,7 @@ pub fn error_status(message: &str) -> (&'static str, bool) {
                 "Não foi possível concluir. Nenhuma edição local foi descartada. Consulte os detalhes.",
                 "Could not complete the operation. No local edits were discarded. See details.",
                 "操作未完成。已保留所有本地修改。请查看详情。",
+                "操作未完成。已保留所有本機修改。請檢視詳細資訊。",
             ),
             false,
         )

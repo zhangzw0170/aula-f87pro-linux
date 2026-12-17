@@ -1,6 +1,6 @@
 # AULA F87 Pro for Linux
 
-English · [Português](README.pt.md) · [简体中文](README.zh-CN.md)
+English · [Português](README.pt.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md)
 
 A native Linux companion for the **AULA F87 Pro**. Set the lighting, remap keys,
 prepare macros over USB, adjust keyboard behavior, and keep named profiles on
@@ -16,7 +16,7 @@ Rust and GTK4, using a protocol reconstructed from the original desktop driver.
 
 *Native GTK interface with demonstration data. The animated RGB preview illustrates
 the selected configuration; it does not stream the physical LEDs. The app supports
-English, Portuguese and Simplified Chinese in source builds.*
+English, Portuguese and both Simplified and Traditional Chinese in source builds.*
 
 ## Install on Linux
 
@@ -86,7 +86,7 @@ mode, it is the receiver's descriptor version, not an independently verified
 keyboard firmware version. Firmware flashing is not available.
 
 App preferences stay on your computer and take effect without writing to the
-keyboard. Choose English, Portuguese or Simplified Chinese (source build) in **Language**, then close and reopen
+keyboard. Choose your preferred language in **Language**, then close and reopen
 the app. **Start at login** opens it with your Linux desktop session.
 **When closing the window** can quit the app or minimize it to the taskbar;
 use **Quit application** in the top menu to exit while that preference is set

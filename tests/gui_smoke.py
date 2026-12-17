@@ -48,7 +48,8 @@ def main():
                     "layers": [list((fixture / "f87pro-matrix-layer0.bin").read_bytes()) for _ in range(4)],
                     "macros": [0] * 4096}
         english = os.environ.get("F87_TEST_ENGLISH") == "1"
-        chinese = os.environ.get("F87_TEST_CHINESE") == "1"
+        traditional = os.environ.get("F87_TEST_TRADITIONAL") == "1"
+        chinese = traditional or os.environ.get("F87_TEST_CHINESE") == "1"
         # Chinese labels are narrower, moving the right-aligned Undo button.
         undo_x = 805 if chinese else 700
         portuguese = not (english or chinese)
@@ -80,7 +81,7 @@ def main():
         env["XDG_CONFIG_HOME"] = str(folder / "config")
         preference_file = folder / "config/aula-f87pro/settings.json"
         preference_file.parent.mkdir(parents=True)
-        preference_file.write_text(json.dumps({"language": "zh-CN"} if chinese else {"english": english}))
+        preference_file.write_text(json.dumps({"language": "zh-TW" if traditional else "zh-CN"} if chinese else {"english": english}))
         with (ARTIFACTS / "gui-smoke.log").open("w") as log:
             app = subprocess.Popen([str(folder / "aula-f87pro-gui")], env=env, stdout=log, stderr=subprocess.STDOUT)
             try:
@@ -114,7 +115,7 @@ def main():
                         raise
                     subprocess.run(["xdotool", "windowfocus", dialog], check=True)
                     time.sleep(.3)
-                    if title.startswith(("Importar", "Import", "导入")):
+                    if title.startswith(("Importar", "Import", "导入", "匯入")):
                         # The isolated Recent list contains the profile just exported by this test.
                         subprocess.run(["xdotool", "mousemove", "--window", dialog, "350", "88", "click", "--repeat", "2", "--delay", "100", "1"], check=True)
                     else:
@@ -279,7 +280,7 @@ def main():
                 assert json.loads((folder / "state.json").read_text()) == original
                 exported = folder / "exported-profile.json"
                 click(308 if chinese else 405, 359)
-                choose_file("导出 F87 Pro 配置" if chinese else "Export F87 Pro profile" if english else "Exportar perfil F87 Pro", exported)
+                choose_file("匯出 F87 Pro 設定檔" if traditional else "导出 F87 Pro 配置" if chinese else "Export F87 Pro profile" if english else "Exportar perfil F87 Pro", exported)
                 for _ in range(30):
                     if exported.exists():
                         break
@@ -292,7 +293,7 @@ def main():
                 imported["state"]["layers"][0][9 * 4:9 * 4 + 4] = [3, 2, 1, 0]
                 exported.write_text(json.dumps(imported))
                 click(200 if chinese else 245, 359)
-                choose_file("导入 F87 Pro 配置" if chinese else "Import F87 Pro profile" if english else "Importar perfil F87 Pro", exported)
+                choose_file("匯入 F87 Pro 設定檔" if traditional else "导入 F87 Pro 配置" if chinese else "Import F87 Pro profile" if english else "Importar perfil F87 Pro", exported)
                 click(985, 860)
                 wait_calls("apply-state", 7)
                 assert json.loads((folder / "state.json").read_text()) == imported["state"]

@@ -21,6 +21,7 @@ fn validate(name: &str, state: &Snapshot) -> io::Result<()> {
             "Use um nome de perfil com 1 a 80 caracteres, sem quebras de linha.",
             "Use a profile name with 1 to 80 characters and no line breaks.",
             "配置名称应为 1 至 80 个字符，不能包含换行符。",
+            "設定檔名稱應為 1 至 80 個字元，不能包含換行符。",
         )));
     }
     state.validate()
@@ -36,6 +37,7 @@ pub fn read_bytes(path: &Path) -> io::Result<Vec<u8>> {
             "Arquivo grande demais para um perfil F87 Pro.",
             "File is too large for an F87 Pro profile.",
             "文件过大，无法用作 F87 Pro 配置。",
+            "檔案過大，無法用作 F87 Pro 設定檔。",
         )));
     }
     Ok(bytes)
@@ -68,6 +70,7 @@ pub fn atomic_write(path: &Path, bytes: &[u8]) -> io::Result<()> {
             "Pasta de destino inválida.",
             "Invalid destination folder.",
             "目标文件夹无效。",
+            "目標資料夾無效。",
         ))
     })?;
     fs::create_dir_all(parent)?;

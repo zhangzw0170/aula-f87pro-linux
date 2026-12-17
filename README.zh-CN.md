@@ -1,6 +1,6 @@
 # AULA F87 Pro Linux 配置工具
 
-[English](README.md) · [Português](README.pt.md) · 简体中文
+[English](README.md) · [Português](README.pt.md) · 简体中文 · [繁體中文](README.zh-TW.md)
 
 通过 GTK4 图形界面调整狼蛛 F87 Pro 的灯效、按键映射和宏。配置文件和备份保存在本机。
 
@@ -8,7 +8,7 @@
 
 ## 运行中文版
 
-上游 v0.3.0 安装包仅含英语和葡萄牙语。简体中文需要从包含此更改的源码构建。
+上游 v0.3.0 安装包仅含英语和葡萄牙语。简体中文和繁体中文需要从包含此更改的源码构建。
 请先按照[开发文档](CONTRIBUTING.md)安装 Rust、GTK4 和构建依赖。在仓库根目录执行以下命令：
 
 ```sh
@@ -22,7 +22,7 @@ cargo build --locked --release --features gui --bins
 ## 切换语言
 
 首次启动时，应用根据系统语言选择界面语言。已有用户的语言偏好会保留。
-按 **Ctrl+5** 打开设置，在 **Language / Idioma / 语言** 中选择 **简体中文**，
+按 **Ctrl+5** 打开设置，在 **Language / Idioma / 语言** 中选择 **简体中文** 或 **繁體中文**，
 再按 **Ctrl+Q** 完全退出并重新打开。语言设置只保存在本机。
 
 ## 使用提示

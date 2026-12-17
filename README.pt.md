@@ -1,6 +1,6 @@
 # AULA F87 Pro para Linux
 
-[English](README.md) · Português · [简体中文](README.zh-CN.md)
+[English](README.md) · Português · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md)
 
 Um aplicativo nativo para configurar o **AULA F87 Pro no Linux**. Ajuste a
 iluminação, remapeie teclas, prepare macros por USB, ajuste o comportamento do
@@ -86,7 +86,7 @@ A **Versão informada pelo dispositivo** vem do descritor do dispositivo. Em
 versão do firmware do teclado. A gravação de firmware não está disponível.
 
 As preferências do aplicativo ficam neste computador e não alteram o teclado.
-Escolha português, inglês ou chinês simplificado (compilação local) em **Idioma** e feche e reabra o aplicativo.
+Escolha português, inglês ou chinês simplificado ou tradicional (compilação local) em **Idioma** e feche e reabra o aplicativo.
 **Iniciar ao entrar na sessão** abre o programa com sua sessão gráfica do Linux.
 Em **Ao fechar a janela**, escolha entre encerrar o aplicativo ou minimizá-lo
 para a barra de tarefas; com a opção de minimizar ativa, use **Encerrar

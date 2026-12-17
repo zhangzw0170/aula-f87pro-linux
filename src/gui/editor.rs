@@ -101,25 +101,26 @@ fn scale() -> gtk::Scale {
 impl Editor {
     pub fn new(window: &gtk::ApplicationWindow) -> Rc<Self> {
         let effects = [
-            t("Desligado", "Off", "关闭"),
-            t("Fixo", "Static", "常亮"),
-            t("Respiração", "Breathing", "呼吸"),
-            t("Arco-íris", "Rainbow", "彩虹"),
-            t("Disparo", "Trigger", "触发"),
-            t("Chuva", "Rain", "雨滴"),
-            t("Ondas", "Waves", "波浪"),
-            t("Estrelas", "Stars", "繁星"),
-            t("Fluxo", "Flow", "流光"),
-            t("Corrente neon", "Neon stream", "霓虹流光"),
-            t("Reação", "Reactive", "按键响应"),
-            t("Senoide", "Sine wave", "正弦波"),
-            t("Moinho", "Windmill", "风车"),
-            t("Cascata", "Cascade", "瀑布"),
-            t("Florescer", "Blossom", "绽放"),
+            t("Desligado", "Off", "关闭", "關閉"),
+            t("Fixo", "Static", "常亮", "常亮"),
+            t("Respiração", "Breathing", "呼吸", "呼吸"),
+            t("Arco-íris", "Rainbow", "彩虹", "彩虹"),
+            t("Disparo", "Trigger", "触发", "觸發"),
+            t("Chuva", "Rain", "雨滴", "雨滴"),
+            t("Ondas", "Waves", "波浪", "波浪"),
+            t("Estrelas", "Stars", "繁星", "繁星"),
+            t("Fluxo", "Flow", "流光", "流光"),
+            t("Corrente neon", "Neon stream", "霓虹流光", "霓虹流光"),
+            t("Reação", "Reactive", "按键响应", "按鍵回應"),
+            t("Senoide", "Sine wave", "正弦波", "正弦波"),
+            t("Moinho", "Windmill", "风车", "風車"),
+            t("Cascata", "Cascade", "瀑布", "瀑布"),
+            t("Florescer", "Blossom", "绽放", "綻放"),
             t(
                 "Personalizado / indisponível",
                 "Custom / unavailable",
                 "自定义 / 不可用",
+                "自訂 / 不可用",
             ),
         ];
         let editor = Rc::new(Self {
@@ -145,6 +146,7 @@ impl Editor {
                     "Conecte o teclado pelo cabo USB.",
                     "Connect the keyboard using its USB cable.",
                     "请用 USB 线连接键盘。",
+                    "請用 USB 線連線鍵盤。",
                 ),
                 "status",
             ),
@@ -153,6 +155,7 @@ impl Editor {
                     "Procurando teclado…",
                     "Looking for keyboard…",
                     "正在查找键盘…",
+                    "正在查詢鍵盤…",
                 ),
                 "connection",
             ),
@@ -161,35 +164,49 @@ impl Editor {
                     "Nenhuma alteração pendente",
                     "No pending changes",
                     "没有待应用的更改",
+                    "沒有待套用的變更",
                 ),
                 "muted",
             ),
             details: gtk::TextBuffer::new(None),
             spinner: gtk::Spinner::new(),
-            apply: gtk::Button::with_label(t("Aplicar alterações", "Apply changes", "应用更改")),
+            apply: gtk::Button::with_label(t(
+                "Aplicar alterações",
+                "Apply changes",
+                "应用更改",
+                "套用變更",
+            )),
             undo: gtk::Button::with_label(t(
                 "Desfazer última alteração",
                 "Undo last change",
                 "撤销上次更改",
+                "復原上次變更",
             )),
-            discard: gtk::Button::with_label(t("Descartar edições", "Discard edits", "放弃修改")),
+            discard: gtk::Button::with_label(t(
+                "Descartar edições",
+                "Discard edits",
+                "放弃修改",
+                "放棄修改",
+            )),
             reload: gtk::Button::with_label(t(
                 "Recarregar teclado",
                 "Reload keyboard",
                 "重新读取键盘",
+                "重新讀取鍵盤",
             )),
             layer: gtk::DropDown::from_strings(&[
-                t("0 — principal", "0 — main", "0 — 主层"),
+                t("0 — principal", "0 — main", "0 — 主层", "0 — 主層"),
                 "1",
                 "2",
                 "3",
             ]),
-            key_name: text(t("Tecla A", "Key A", "A 键"), "section-title"),
+            key_name: text(t("Tecla A", "Key A", "A 键", "A 鍵"), "section-title"),
             key_current: text(
                 t(
                     "Atual no teclado: —",
                     "Current on keyboard: —",
                     "键盘当前设置：—",
+                    "鍵盤目前設定：—",
                 ),
                 "muted",
             ),
@@ -198,24 +215,30 @@ impl Editor {
             brightness: scale(),
             speed: scale(),
             palette: gtk::DropDown::from_strings(&[
-                t("Vermelho", "Red", "红色"),
-                t("Verde", "Green", "绿色"),
-                t("Azul", "Blue", "蓝色"),
-                t("Amarelo", "Yellow", "黄色"),
+                t("Vermelho", "Red", "红色", "紅色"),
+                t("Verde", "Green", "绿色", "綠色"),
+                t("Azul", "Blue", "蓝色", "藍色"),
+                t("Amarelo", "Yellow", "黄色", "黃色"),
                 "Magenta",
-                t("Ciano", "Cyan", "青色"),
-                t("Branco", "White", "白色"),
-                t("Multicolorido", "Multicolor", "多色"),
+                t("Ciano", "Cyan", "青色", "青色"),
+                t("Branco", "White", "白色", "白色"),
+                t("Multicolorido", "Multicolor", "多色", "多色"),
             ]),
             kind: gtk::DropDown::from_strings(&[
-                t("Tecla ou atalho", "Key or shortcut", "按键或快捷键"),
-                t("Multimídia", "Media", "多媒体"),
+                t(
+                    "Tecla ou atalho",
+                    "Key or shortcut",
+                    "按键或快捷键",
+                    "按鍵或快捷鍵",
+                ),
+                t("Multimídia", "Media", "多媒体", "多媒體"),
                 t(
                     "Copiar função de outra tecla",
                     "Copy another key's function",
                     "复制其他按键的功能",
+                    "複製其他按鍵的功能",
                 ),
-                t("Desativar", "Disable", "禁用"),
+                t("Desativar", "Disable", "禁用", "停用"),
             ]),
             function: gtk::DropDown::from_strings(&[]),
             modifiers: ["Ctrl", "Shift", "Alt", "Super"]
@@ -230,6 +253,7 @@ impl Editor {
                     "Prévia ilustrativa dos LEDs · aguardando configuração.",
                     "Illustrative LED preview · waiting for configuration.",
                     "灯效示意 · 等待读取配置。",
+                    "燈效示意 · 等待讀取設定檔。",
                 ),
                 "board-caption",
             ),
@@ -240,6 +264,7 @@ impl Editor {
                     "Ex.: Trabalho, Jogos…",
                     "E.g. Work, Games…",
                     "例如：工作、游戏…",
+                    "例如：工作、遊戲…",
                 ))
                 .max_length(80)
                 .build(),
@@ -265,12 +290,14 @@ impl Editor {
             "_Animar prévia",
             "_Animate preview",
             "动态预览(_A)",
+            "動態預覽(_A)",
         ));
         motion.set_active(true);
         motion.set_tooltip_text(Some(t(
             "Anima apenas a representação na tela, sem alterar os LEDs do teclado.",
             "Animates the on-screen preview without changing the keyboard's LEDs.",
             "播放屏幕预览动画，不改变键盘灯光。",
+            "播放螢幕預覽動畫，不改變鍵盤燈光。",
         )));
         let animate = self.animate.clone();
         motion.connect_toggled(move |toggle| animate.set(toggle.is_active()));
@@ -326,7 +353,7 @@ impl Editor {
         self.pages.add_titled(
             &macro_editor.widget,
             Some("macros"),
-            t("Macros", "Macros", "宏"),
+            t("Macros", "Macros", "宏", "巨集"),
         );
         self.macro_editor.replace(Some(macro_editor));
         self.build_profiles();
@@ -334,7 +361,7 @@ impl Editor {
         self.pages.add_titled(
             &settings.widget,
             Some("settings"),
-            t("Configurações", "Settings", "设置"),
+            t("Configurações", "Settings", "设置", "設定"),
         );
         self.settings.replace(Some(settings));
         for (index, page) in ["lights", "keys", "macros", "profiles", "settings"]
@@ -374,6 +401,7 @@ impl Editor {
                 "Detalhes da última operação",
                 "Last operation details",
                 "上次操作详情",
+                "上次操作詳細資訊",
             ))
             .child(&scroll)
             .build();
@@ -417,18 +445,27 @@ impl Editor {
 
     fn build_lights(self: &Rc<Self>) {
         let lights = section(
-            t("Iluminação", "Lighting", "灯光"),
+            t("Iluminação", "Lighting", "灯光", "燈光"),
             t(
                 "Efeito e parâmetros lidos do teclado. As edições ficam pendentes até aplicar.",
                 "Effect and parameters read from the keyboard. Edits remain pending until you apply them.",
                 "灯效和参数已从键盘读取。点击“应用更改”后才会写入键盘。",
+                "燈效和參數已從鍵盤讀取。點選「套用變更」後才會寫入鍵盤。",
             ),
         );
         let selectors = gtk::Box::new(gtk::Orientation::Horizontal, 24);
         for (title, dropdown) in [
-            (t("_Efeito", "_Effect", "灯效(_E)"), &self.effect),
             (
-                t("_Cor do efeito", "Effect _color", "灯光颜色(_C)"),
+                t("_Efeito", "_Effect", "灯效(_E)", "燈效(_E)"),
+                &self.effect,
+            ),
+            (
+                t(
+                    "_Cor do efeito",
+                    "Effect _color",
+                    "灯光颜色(_C)",
+                    "燈光顏色(_C)",
+                ),
                 &self.palette,
             ),
         ] {
@@ -440,8 +477,14 @@ impl Editor {
         lights.append(&selectors);
         let row = gtk::Box::new(gtk::Orientation::Horizontal, 24);
         for (title, scale) in [
-            (t("_Brilho", "_Brightness", "亮度(_B)"), &self.brightness),
-            (t("_Velocidade", "_Speed", "速度(_S)"), &self.speed),
+            (
+                t("_Brilho", "_Brightness", "亮度(_B)", "亮度(_B)"),
+                &self.brightness,
+            ),
+            (
+                t("_Velocidade", "_Speed", "速度(_S)", "速度(_S)"),
+                &self.speed,
+            ),
         ] {
             let column = gtk::Box::new(gtk::Orientation::Vertical, 6);
             column.set_hexpand(true);
@@ -454,6 +497,7 @@ impl Editor {
                 "Os parâmetros são salvos por efeito. Nem todo efeito utiliza cor ou velocidade.",
                 "Parameters are saved per effect. Some effects do not use color or speed.",
                 "各灯效的参数单独保存。部分灯效不支持调节颜色或速度。",
+                "各燈效的參數單獨儲存。部分燈效不支援調節顏色或速度。",
             ),
             "muted",
         ));
@@ -469,17 +513,21 @@ impl Editor {
         let e = self.clone();
         self.palette
             .connect_selected_notify(move |_| e.edit_lights(false));
-        self.pages
-            .add_titled(&lights, Some("lights"), t("Iluminação", "Lighting", "灯光"));
+        self.pages.add_titled(
+            &lights,
+            Some("lights"),
+            t("Iluminação", "Lighting", "灯光", "燈光"),
+        );
     }
 
     fn build_keys(self: &Rc<Self>) {
         let keys = section(
-            t("Atribuições", "Key assignments", "按键映射"),
+            t("Atribuições", "Key assignments", "按键映射", "按鍵指派"),
             t(
                 "Prepare quantas teclas quiser; todas as alterações serão aplicadas juntas.",
                 "Prepare as many keys as you like; all changes will be applied together.",
                 "可以先设置多个按键，再一次性应用所有更改。",
+                "可以先設定多個按鍵，再一次套用所有變更。",
             ),
         );
         let row = gtk::Box::new(gtk::Orientation::Horizontal, 20);
@@ -494,14 +542,19 @@ impl Editor {
         kind.set_hexpand(true);
         field(
             &kind,
-            t("_Tipo de função", "Function _type", "功能类型(_T)"),
+            t(
+                "_Tipo de função",
+                "Function _type",
+                "功能类型(_T)",
+                "功能類型(_T)",
+            ),
             &self.kind,
         );
         let value = gtk::Box::new(gtk::Orientation::Vertical, 6);
         value.set_hexpand(true);
         field(
             &value,
-            t("_Função", "_Function", "功能(_F)"),
+            t("_Função", "_Function", "功能(_F)", "功能(_F)"),
             &self.function,
         );
         row.append(&kind);
@@ -512,8 +565,12 @@ impl Editor {
             modifiers.append(modifier);
         }
         keys.append(&modifiers);
-        let prepare =
-            gtk::Button::with_label(t("Preparar atribuição", "Prepare assignment", "暂存映射"));
+        let prepare = gtk::Button::with_label(t(
+            "Preparar atribuição",
+            "Prepare assignment",
+            "暂存映射",
+            "暫存指派",
+        ));
         prepare.set_halign(gtk::Align::End);
         keys.append(&prepare);
         let e = self.clone();
@@ -522,7 +579,7 @@ impl Editor {
         let e = self.clone();
         prepare.connect_clicked(move |_| e.stage_assignment());
         self.pages
-            .add_titled(&keys, Some("keys"), t("Teclas", "Keys", "按键"));
+            .add_titled(&keys, Some("keys"), t("Teclas", "Keys", "按键", "按鍵"));
         self.update_functions();
     }
 
@@ -534,7 +591,7 @@ impl Editor {
                 .collect(),
             1 => assignments::media().iter().map(|(name, _)| *name).collect(),
             2 => KEYS.iter().map(|(name, _)| *name).collect(),
-            _ => vec![t("Sem função", "No function", "无功能")],
+            _ => vec![t("Sem função", "No function", "无功能", "無功能")],
         };
         self.function.set_model(Some(&gtk::StringList::new(&names)));
         self.function.set_selected(0);
@@ -574,6 +631,7 @@ impl Editor {
             "Atribuição preparada. Clique em Aplicar alterações para gravar.",
             "Assignment prepared. Click Apply changes to write it to the keyboard.",
             "映射已暂存。点击“应用更改”写入键盘。",
+            "指派已暫存。點選「套用變更」寫入鍵盤。",
         ));
         self.refresh();
     }
@@ -698,24 +756,28 @@ impl Editor {
                 "Perfil de outro modelo ou conexão — recarregue ou descarte",
                 "Profile from another model or connection — reload or discard",
                 "配置来自其他型号或连接方式，请重新读取或放弃修改",
+                "設定檔來自其他型號或連線方式，請重新讀取或放棄修改",
             )
         } else if session.conflict {
             t(
                 "Conflito — salve o perfil ou recarregue",
                 "Conflict — save a profile or reload",
                 "配置冲突，请保存配置或重新读取",
+                "設定檔衝突，請儲存設定檔或重新讀取",
             )
         } else if dirty {
             t(
                 "Alterações ainda não aplicadas",
                 "Changes not yet applied",
                 "更改尚未应用",
+                "變更尚未套用",
             )
         } else {
             t(
                 "Sincronizado com o teclado",
                 "Synced with keyboard",
                 "已与键盘同步",
+                "已與鍵盤同步",
             )
         });
         if unprepared {
@@ -723,6 +785,7 @@ impl Editor {
                 "Prepare ou descarte a edição da macro",
                 "Prepare or discard the macro edit",
                 "请暂存或放弃对宏的修改",
+                "請暫存或放棄對巨集的修改",
             ));
         }
         if !compatible {
@@ -730,6 +793,7 @@ impl Editor {
                 "Este perfil usa outro transporte. Use a conexão em que ele foi salvo.",
                 "This profile uses a different transport. Use the connection it was saved with.",
                 "此配置使用了不同的连接方式。请切换到保存配置时的连接方式。",
+                "此設定檔使用了不同的連線方式。請切換到儲存設定檔時的連線方式。",
             ));
         }
         if !session.connected {
@@ -737,6 +801,7 @@ impl Editor {
                 "Desconectado · edições locais preservadas",
                 "Disconnected · local edits preserved",
                 "连接已断开 · 已保留本地修改",
+                "連線已中斷 · 已保留本機修改",
             ));
         }
         if session.baseline.is_none() {
@@ -744,6 +809,7 @@ impl Editor {
                 "Aguardando leitura do teclado",
                 "Waiting to read keyboard",
                 "等待读取键盘",
+                "等待讀取鍵盤",
             ));
         }
         if let Some(draft) = &session.draft {
@@ -752,7 +818,12 @@ impl Editor {
                 .model()
                 .is_some_and(|model| model.n_items() != draft.layers.len() as u32)
             {
-                let labels = [t("0 — principal", "0 — main", "0 — 主层"), "1", "2", "3"];
+                let labels = [
+                    t("0 — principal", "0 — main", "0 — 主层", "0 — 主層"),
+                    "1",
+                    "2",
+                    "3",
+                ];
                 let selected = self.layer.selected().min(draft.layers.len() as u32 - 1);
                 self.layer
                     .set_model(Some(&gtk::StringList::new(&labels[..draft.layers.len()])));
@@ -760,13 +831,13 @@ impl Editor {
             }
             self.lighting.set(Lighting::read(&draft.leds));
             self.preview_caption.set_text(if draft.leds[9] != 0 || !aula_f87pro::LED_EFFECTS.contains(&draft.leds[10]) {
-                t("Prévia indisponível para este efeito. Escolha um efeito disponível para alterar a iluminação.", "Preview unavailable for this effect. Choose an available effect to change lighting.", "无法预览此灯效。请选择可用的灯效来更改灯光。")
+                t("Prévia indisponível para este efeito. Escolha um efeito disponível para alterar a iluminação.", "Preview unavailable for this effect. Choose an available effect to change lighting.", "无法预览此灯效。请选择可用的灯效来更改灯光。", "無法預覽此燈效。請選擇可用的燈效來變更燈光。")
             } else if !session.connected {
-                t("Prévia ilustrativa · configuração local · teclado desconectado.", "Illustrative preview · local configuration · keyboard disconnected.", "灯效示意 · 本地配置 · 键盘已断开连接。")
+                t("Prévia ilustrativa · configuração local · teclado desconectado.", "Illustrative preview · local configuration · keyboard disconnected.", "灯效示意 · 本地配置 · 键盘已断开连接。", "燈效示意 · 本機設定檔 · 鍵盤已中斷連線。")
             } else if session.baseline.as_ref().is_some_and(|s| s.leds != draft.leds) {
-                t("Prévia ilustrativa · iluminação editada, ainda não aplicada.", "Illustrative preview · edited lighting, not yet applied.", "灯效示意 · 灯光已修改，尚未应用。")
+                t("Prévia ilustrativa · iluminação editada, ainda não aplicada.", "Illustrative preview · edited lighting, not yet applied.", "灯效示意 · 灯光已修改，尚未应用。", "燈效示意 · 燈光已修改，尚未套用。")
             } else {
-                t("Prévia ilustrativa · configuração lida do teclado, sem sincronia dos LEDs.", "Illustrative preview · configuration read from keyboard, LEDs not synchronized.", "灯效示意 · 已读取键盘配置，预览与实际灯光不同步。")
+                t("Prévia ilustrativa · configuração lida do teclado, sem sincronia dos LEDs.", "Illustrative preview · configuration read from keyboard, LEDs not synchronized.", "灯效示意 · 已读取键盘配置，预览与实际灯光不同步。", "燈效示意 · 已讀取鍵盤設定檔，預覽與實際燈光不同步。")
             });
             let effect = draft.leds[10];
             let selected = (draft.leds[9] == 0)
@@ -798,6 +869,7 @@ impl Editor {
                 "Tecla {}",
                 "Key {}",
                 "{} 键",
+                "{} 鍵",
                 KEYS[usize::from(self.selected.get()) - 1].0
             ));
             let layer = self.layer.selected() as u8;
@@ -816,6 +888,7 @@ impl Editor {
                 "Atual no teclado: {}",
                 "Current on keyboard: {}",
                 "键盘当前设置：{}",
+                "鍵盤目前設定：{}",
                 current
                     .map(assignments::describe)
                     .unwrap_or_else(|| "—".into())
@@ -828,6 +901,7 @@ impl Editor {
                             "Preparado: {}",
                             "Prepared: {}",
                             "已暂存：{}",
+                            "已暫存：{}",
                             assignments::describe(c)
                         )
                     })
@@ -850,7 +924,7 @@ impl Editor {
                     KEYS[usize::from(*id) - 1].0,
                     assignments::describe(code),
                     if changed {
-                        t(" · pendente", " · pending", " · 待应用")
+                        t(" · pendente", " · pending", " · 待应用", " · 待套用")
                     } else {
                         ""
                     }
@@ -924,6 +998,7 @@ impl Editor {
                 "Prepare ou descarte a edição da macro antes de recarregar.",
                 "Prepare or discard the macro edit before reloading.",
                 "重新读取前，请暂存或放弃对宏的修改。",
+                "重新讀取前，請暫存或放棄對巨集的修改。",
             ));
             return;
         }
@@ -934,6 +1009,7 @@ impl Editor {
             "Lendo a configuração disponível nesta conexão…",
             "Reading configuration available through this connection…",
             "正在读取当前连接方式下可用的配置…",
+            "正在讀取目前連線方式下可用的設定檔…",
         )) {
             return;
         }
@@ -954,14 +1030,14 @@ impl Editor {
                         editor.session.borrow_mut().undo = Some(undo);
                     }
                     editor.connection.set_text(if radio {
-                        t("2,4 GHz conectado · iluminação e teclas disponíveis · macros preservadas", "2.4 GHz connected · lighting and keys available · macros preserved", "已连接 2.4 GHz · 可设置灯光和按键 · 已保留宏")
+                        t("2,4 GHz conectado · iluminação e teclas disponíveis · macros preservadas", "2.4 GHz connected · lighting and keys available · macros preserved", "已连接 2.4 GHz · 可设置灯光和按键 · 已保留宏", "已連線 2.4 GHz · 可設定燈光和按鍵 · 已保留巨集")
                     } else {
-                        t("USB conectado · estado lido do teclado", "USB connected · state read from keyboard", "已连接 USB · 已读取键盘状态")
+                        t("USB conectado · estado lido do teclado", "USB connected · state read from keyboard", "已连接 USB · 已读取键盘状态", "已連線 USB · 已讀取鍵盤狀態")
                     });
                     editor.status.set_text(if editor.session.borrow().conflict {
-                        t("O teclado mudou. Salve o perfil ou descarte as edições para recarregar.", "The keyboard changed. Save a profile or discard your edits to reload.", "键盘配置已变更。请先保存配置或放弃修改，再重新读取。")
+                        t("O teclado mudou. Salve o perfil ou descarte as edições para recarregar.", "The keyboard changed. Save a profile or discard your edits to reload.", "键盘配置已变更。请先保存配置或放弃修改，再重新读取。", "鍵盤設定檔已變更。請先儲存設定檔或放棄修改，再重新讀取。")
                     } else {
-                        t("Leitura concluída. As alterações só serão gravadas ao aplicar.", "Read complete. Changes will only be written when you apply them.", "读取完成。点击“应用更改”后才会写入键盘。")
+                        t("Leitura concluída. As alterações só serão gravadas ao aplicar.", "Read complete. Changes will only be written when you apply them.", "读取完成。点击“应用更改”后才会写入键盘。", "讀取完成。點選「套用變更」後才會寫入鍵盤。")
                     });
                 }
                 Err(error) => {
@@ -970,9 +1046,9 @@ impl Editor {
                         if editor.transport.get()
                             == Some(aula_f87pro::discovery::Transport::Receiver24G)
                         {
-                            t("Receptor detectado · teclado sem resposta ou leitura incompleta", "Receiver detected · keyboard not responding or read incomplete", "已检测到接收器 · 键盘未响应或读取不完整")
+                            t("Receptor detectado · teclado sem resposta ou leitura incompleta", "Receiver detected · keyboard not responding or read incomplete", "已检测到接收器 · 键盘未响应或读取不完整", "已偵測到接收器 · 鍵盤未回應或讀取不完整")
                         } else {
-                            t("Teclado indisponível · verifique conexão e permissões", "Keyboard unavailable · check connection and permissions", "键盘不可用 · 请检查连接和访问权限")
+                            t("Teclado indisponível · verifique conexão e permissões", "Keyboard unavailable · check connection and permissions", "键盘不可用 · 请检查连接和访问权限", "鍵盤不可用 · 請檢查連線和存取權限")
                         },
                     );
                     editor.error(error);
@@ -991,12 +1067,14 @@ impl Editor {
                         "Receptor 2,4 GHz detectado · consultando teclado…",
                         "2.4 GHz receiver detected · querying keyboard…",
                         "已检测到 2.4 GHz 接收器 · 正在查询键盘…",
+                        "已偵測到 2.4 GHz 接收器 · 正在查詢鍵盤…",
                     )
                 } else {
                     t(
                         "USB detectado · consultando teclado…",
                         "USB detected · querying keyboard…",
                         "已检测到 USB 连接 · 正在查询键盘…",
+                        "已偵測到 USB 連線 · 正在查詢鍵盤…",
                     )
                 },
             );
@@ -1007,11 +1085,13 @@ impl Editor {
                 "Teclado não detectado · edições locais disponíveis",
                 "Keyboard not detected · local edits available",
                 "未检测到键盘 · 仍可在本地编辑",
+                "未偵測到鍵盤 · 仍可在本機編輯",
             ));
             self.status.set_text(t(
                 "Teclado desconectado. Suas edições foram mantidas.",
                 "Keyboard disconnected. Your edits have been preserved.",
                 "键盘已断开连接。已保留你的修改。",
+                "鍵盤已中斷連線。已保留你的修改。",
             ));
             self.refresh();
         }
@@ -1023,6 +1103,7 @@ impl Editor {
                 "Prepare ou descarte a edição da macro antes de aplicar.",
                 "Prepare or discard the macro edit before applying changes.",
                 "应用更改前，请暂存或放弃对宏的修改。",
+                "套用變更前，請暫存或放棄對巨集的修改。",
             ));
             return;
         }
@@ -1045,6 +1126,7 @@ impl Editor {
             "Salvando backup, aplicando e verificando no teclado…",
             "Saving backup, applying and verifying on the keyboard…",
             "正在保存备份、写入键盘并验证…",
+            "正在儲存備份、寫入鍵盤並驗證…",
         )) {
             return;
         }
@@ -1065,9 +1147,9 @@ impl Editor {
                     editor.session.borrow_mut().applied(applied.state, undoing);
                     let persistence = if undoing { match std::fs::remove_file(editor.data.join("undo.json")) { Ok(()) => Ok(()), Err(e) if e.kind() == std::io::ErrorKind::NotFound => Ok(()), Err(e) => Err(e) } }
                         else { expected.encode().and_then(|bytes| profiles::atomic_write(&editor.data.join("undo.json"), &bytes)) };
-                    let backup = applied.backup.unwrap_or_else(|| t("Nenhuma gravação necessária.", "No write needed.", "无需写入。").into()); editor.details.set_text(&backup);
-                    editor.status.set_text(if !applied.changed { t("O teclado já está com essa configuração.", "The keyboard already has this configuration.", "键盘已使用此配置。") } else if undoing { t("Última alteração desfeita e verificada no teclado.", "Last change undone and verified on the keyboard.", "已撤销上次更改，并在键盘上验证通过。") } else { t("Alterações aplicadas e verificadas. Backup do estado acessível salvo.", "Changes applied and verified. Backup of the accessible state saved.", "更改已应用并验证通过。已备份当前连接可读取的配置。") });
-                    if let Err(error) = persistence { editor.details.set_text(&tf!("Backup: {backup}\nNão foi possível persistir o atalho Desfazer: {error}", "Backup: {backup}\nCould not persist the Undo shortcut: {error}", "备份：{backup}\n无法保存撤销操作的快捷方式：{error}")); }
+                    let backup = applied.backup.unwrap_or_else(|| t("Nenhuma gravação necessária.", "No write needed.", "无需写入。", "無需寫入。").into()); editor.details.set_text(&backup);
+                    editor.status.set_text(if !applied.changed { t("O teclado já está com essa configuração.", "The keyboard already has this configuration.", "键盘已使用此配置。", "鍵盤已使用此設定檔。") } else if undoing { t("Última alteração desfeita e verificada no teclado.", "Last change undone and verified on the keyboard.", "已撤销上次更改，并在键盘上验证通过。", "已復原上次變更，並在鍵盤上驗證成功。") } else { t("Alterações aplicadas e verificadas. Backup do estado acessível salvo.", "Changes applied and verified. Backup of the accessible state saved.", "更改已应用并验证通过。已备份当前连接可读取的配置。", "變更已套用並驗證成功。已備份目前連線可讀取的設定檔。") });
+                    if let Err(error) = persistence { editor.details.set_text(&tf!("Backup: {backup}\nNão foi possível persistir o atalho Desfazer: {error}", "Backup: {backup}\nCould not persist the Undo shortcut: {error}", "备份：{backup}\n无法保存撤销操作的快捷方式：{error}", "備份：{backup}\n無法儲存復原操作的捷徑：{error}")); }
                 }
                 Err(error) => editor.error(error),
             }
@@ -1081,25 +1163,62 @@ impl Editor {
                 "Perfis e recuperação",
                 "Profiles and recovery",
                 "配置与恢复",
+                "設定檔與還原",
             ),
             t(
                 "Salve a configuração disponível nesta conexão. Carregar prepara as edições; Aplicar grava no teclado.",
                 "Save the configuration available through this connection. Loading prepares edits; Apply writes them to the keyboard.",
                 "保存当前连接方式下可读取的配置。加载后可继续编辑，应用后才会写入键盘。",
+                "儲存目前連線方式下可讀取的設定檔。載入後可繼續編輯，套用後才會寫入鍵盤。",
             ),
         );
         field(
             &page,
-            t("_Perfil salvo", "Saved _profile", "已保存的配置(_P)"),
+            t(
+                "_Perfil salvo",
+                "Saved _profile",
+                "已保存的配置(_P)",
+                "已儲存的設定檔(_P)",
+            ),
             &self.profile,
         );
         let actions = gtk::Box::new(gtk::Orientation::Horizontal, 10);
         for (name, action) in [
-            (t("Carregar perfil", "Load profile", "加载配置"), 0),
-            (t("Importar perfil…", "Import profile…", "导入配置…"), 1),
-            (t("Exportar rascunho…", "Export draft…", "导出草稿…"), 2),
-            (t("Carregar backup…", "Load backup…", "加载备份…"), 3),
-            (t("Carregar só RGB", "Load RGB only", "仅加载灯光"), 4),
+            (
+                t("Carregar perfil", "Load profile", "加载配置", "載入設定檔"),
+                0,
+            ),
+            (
+                t(
+                    "Importar perfil…",
+                    "Import profile…",
+                    "导入配置…",
+                    "匯入設定檔…",
+                ),
+                1,
+            ),
+            (
+                t(
+                    "Exportar rascunho…",
+                    "Export draft…",
+                    "导出草稿…",
+                    "匯出草稿…",
+                ),
+                2,
+            ),
+            (
+                t("Carregar backup…", "Load backup…", "加载备份…", "載入備份…"),
+                3,
+            ),
+            (
+                t(
+                    "Carregar só RGB",
+                    "Load RGB only",
+                    "仅加载灯光",
+                    "僅載入燈光",
+                ),
+                4,
+            ),
         ] {
             let button = gtk::Button::with_label(name);
             let e = self.clone();
@@ -1118,18 +1237,25 @@ impl Editor {
                 "Nome do perfil",
                 "Profile name",
                 "配置名称",
+                "設定檔名稱",
             ))]);
         save.append(&self.profile_name);
-        let button = gtk::Button::with_label(t("Salvar perfil", "Save profile", "保存配置"));
+        let button =
+            gtk::Button::with_label(t("Salvar perfil", "Save profile", "保存配置", "儲存設定檔"));
         let e = self.clone();
         button.connect_clicked(move |_| e.save_profile());
         save.append(&button);
         page.append(&save);
-        page.append(&text(t("Salvar um nome existente atualiza esse perfil. Perfis e backups ficam apenas neste computador.", "Saving an existing name updates that profile. Profiles and backups stay on this computer.", "使用已有名称保存会更新同名配置。配置和备份均保存在本机。"), "muted"));
+        page.append(&text(t("Salvar um nome existente atualiza esse perfil. Perfis e backups ficam apenas neste computador.", "Saving an existing name updates that profile. Profiles and backups stay on this computer.", "使用已有名称保存会更新同名配置。配置和备份均保存在本机。", "使用已有名稱儲存會更新同名設定檔。設定檔和備份均儲存在本機。"), "muted"));
         self.pages.add_titled(
             &page,
             Some("profiles"),
-            t("Perfis e backups", "Profiles and backups", "配置与备份"),
+            t(
+                "Perfis e backups",
+                "Profiles and backups",
+                "配置与备份",
+                "設定檔與備份",
+            ),
         );
     }
 
@@ -1142,6 +1268,7 @@ impl Editor {
                         "Nenhum perfil salvo",
                         "No saved profiles",
                         "暂无已保存的配置",
+                        "暫無已儲存的設定檔",
                     )])));
                     self.profile.set_selected(0);
                     self.profile.set_sensitive(false);
@@ -1167,6 +1294,7 @@ impl Editor {
                 "Prepare ou descarte a edição da macro antes de usar perfis.",
                 "Prepare or discard the macro edit before using profiles.",
                 "使用配置前，请暂存或放弃对宏的修改。",
+                "使用設定檔前，請暫存或放棄對巨集的修改。",
             ));
             return;
         }
@@ -1185,6 +1313,7 @@ impl Editor {
                     "Perfil salvo neste computador. O teclado não foi alterado.",
                     "Profile saved on this computer. The keyboard was not changed.",
                     "配置已保存到本机。键盘设置未更改。",
+                    "設定檔已儲存到本機。鍵盤設定未變更。",
                 ));
             }
             Err(error) => self.error(error),
@@ -1197,6 +1326,7 @@ impl Editor {
                 "Prepare ou descarte a edição da macro antes de usar perfis.",
                 "Prepare or discard the macro edit before using profiles.",
                 "使用配置前，请暂存或放弃对宏的修改。",
+                "使用設定檔前，請暫存或放棄對巨集的修改。",
             ));
             return;
         }
@@ -1210,6 +1340,7 @@ impl Editor {
                 "Salve ou importe um perfil antes de carregar.",
                 "Save or import a profile before loading.",
                 "请先保存或导入配置，再加载。",
+                "請先儲存或匯入設定檔，再載入。",
             ));
         }
         if let Some(path) = path {
@@ -1226,6 +1357,7 @@ impl Editor {
                                     "Leia o teclado antes de carregar a iluminação.",
                                     "Read the keyboard before loading lighting.",
                                     "加载灯光前，请先读取键盘。",
+                                    "載入燈光前，請先讀取鍵盤。",
                                 ))
                             })
                             .and_then(|draft| draft.with_lighting_from(&profile.state));
@@ -1245,6 +1377,7 @@ impl Editor {
                         "Perfil carregado como rascunho. Revise e aplique quando quiser.",
                         "Profile loaded as a draft. Review and apply when ready.",
                         "配置已加载为草稿。请核对后应用。",
+                        "設定檔已載入為草稿。請核對後套用。",
                     ));
                     self.refresh();
                     if lighting_only {
@@ -1262,6 +1395,7 @@ impl Editor {
                 "Prepare ou descarte a edição da macro antes de usar perfis.",
                 "Prepare or discard the macro edit before using profiles.",
                 "使用配置前，请暂存或放弃对宏的修改。",
+                "使用設定檔前，請暫存或放棄對巨集的修改。",
             ));
             return;
         }
@@ -1269,7 +1403,13 @@ impl Editor {
             return;
         };
         let name = if self.profile_name.text().trim().is_empty() {
-            t("Perfil F87 Pro", "F87 Pro profile", "F87 Pro 配置").into()
+            t(
+                "Perfil F87 Pro",
+                "F87 Pro profile",
+                "F87 Pro 配置",
+                "F87 Pro 設定檔",
+            )
+            .into()
         } else {
             self.profile_name.text().to_string()
         };
@@ -1280,9 +1420,11 @@ impl Editor {
                     "Exportar perfil F87 Pro",
                     "Export F87 Pro profile",
                     "导出 F87 Pro 配置",
+                    "匯出 F87 Pro 設定檔",
                 ))
                 .initial_name(t(
                     "perfil-f87pro.json",
+                    "f87pro-profile.json",
                     "f87pro-profile.json",
                     "f87pro-profile.json",
                 ))
@@ -1295,6 +1437,7 @@ impl Editor {
                                 "Perfil exportado. Nenhuma configuração foi gravada no teclado.",
                                 "Profile exported. No configuration was written to the keyboard.",
                                 "配置已导出，未向键盘写入任何内容。",
+                                "設定檔已匯出，未向鍵盤寫入任何內容。",
                             )),
                             Err(error) => e.error(error),
                         }
@@ -1312,39 +1455,40 @@ impl Editor {
                 "Prepare ou descarte a edição da macro antes de usar perfis.",
                 "Prepare or discard the macro edit before using profiles.",
                 "使用配置前，请暂存或放弃对宏的修改。",
+                "使用設定檔前，請暫存或放棄對巨集的修改。",
             ));
             return;
         }
         let e = self.clone();
         glib::MainContext::default().spawn_local(async move {
-            let dialog = gtk::FileDialog::builder().title(if backup { t("Carregar backup F87 Pro", "Load F87 Pro backup", "加载 F87 Pro 备份") } else { t("Importar perfil F87 Pro", "Import F87 Pro profile", "导入 F87 Pro 配置") }).build();
+            let dialog = gtk::FileDialog::builder().title(if backup { t("Carregar backup F87 Pro", "Load F87 Pro backup", "加载 F87 Pro 备份", "載入 F87 Pro 備份") } else { t("Importar perfil F87 Pro", "Import F87 Pro profile", "导入 F87 Pro 配置", "匯入 F87 Pro 設定檔") }).build();
             match dialog.open_future(Some(&e.window)).await {
                 Ok(file) => if let Some(path) = file.path() {
                     let result = profiles::read_bytes(&path).and_then(|bytes| {
                         if let Ok(profile) = serde_json::from_slice::<profiles::Profile>(&bytes) { profile.state.validate()?; return Ok(profile); }
                         if let Ok(state) = state::decode(&bytes) { return Ok(profiles::Profile { name: "Backup F87 Pro".into(), state }); }
-                        let mut state = e.session.borrow().draft.clone().ok_or_else(|| std::io::Error::other(t("Leia o teclado antes de importar um backup antigo.", "Read the keyboard before importing a legacy backup.", "导入旧版备份前，请先读取键盘。")))?;
+                        let mut state = e.session.borrow().draft.clone().ok_or_else(|| std::io::Error::other(t("Leia o teclado antes de importar um backup antigo.", "Read the keyboard before importing a legacy backup.", "导入旧版备份前，请先读取键盘。", "匯入舊版備份前，請先讀取鍵盤。")))?;
                         let (layer, payload) = state::legacy_backup(&bytes, bytes.len() != 134)?;
                         if bytes[..6] != state.identity {
-                            return Err(std::io::Error::other(t("Este backup pertence a outro modelo de teclado.", "This backup belongs to another keyboard model.", "此备份属于其他型号的键盘。")));
+                            return Err(std::io::Error::other(t("Este backup pertence a outro modelo de teclado.", "This backup belongs to another keyboard model.", "此备份属于其他型号的键盘。", "此備份屬於其他型號的鍵盤。")));
                         }
                         if let Some(index) = layer {
                             let layer = state.layers.get_mut(index as usize).filter(|layer| layer.len() == payload.len())
-                                .ok_or_else(|| std::io::Error::other(t("A camada ou o transporte do backup difere da conexão atual.", "The backup's layer or transport differs from the current connection.", "备份的按键层或连接方式与当前连接不符。")))?;
+                                .ok_or_else(|| std::io::Error::other(t("A camada ou o transporte do backup difere da conexão atual.", "The backup's layer or transport differs from the current connection.", "备份的按键层或连接方式与当前连接不符。", "備份的按鍵層或連線方式與目前連線不符。")))?;
                             layer.copy_from_slice(payload);
                         } else {
                             if state.version == 2 && state.leds[14] != payload[14] {
-                                return Err(std::io::Error::other(t("Este backup LED pertence a outra conexão. Restaure usando o cabo ou carregue apenas RGB de um perfil.", "This LED backup belongs to a different connection. Restore using the cable or load only RGB from a profile.", "此灯光备份来自其他连接方式。请使用 USB 线恢复，或仅从配置中加载灯光。")));
+                                return Err(std::io::Error::other(t("Este backup LED pertence a outra conexão. Restaure usando o cabo ou carregue apenas RGB de um perfil.", "This LED backup belongs to a different connection. Restore using the cable or load only RGB from a profile.", "此灯光备份来自其他连接方式。请使用 USB 线恢复，或仅从配置中加载灯光。", "此燈光備份來自其他連線方式。請使用 USB 線還原，或僅從設定檔中載入燈光。")));
                             }
                             state.leds = payload.to_vec();
                         }
-                        Ok(profiles::Profile { name: t("Backup importado", "Imported backup", "导入的备份").into(), state })
+                        Ok(profiles::Profile { name: t("Backup importado", "Imported backup", "导入的备份", "匯入的備份").into(), state })
                     });
                     match result {
                         Ok(profile) => {
                             if !backup && let Err(error) = profiles::save(&e.data.join("profiles"), &profile.name, &profile.state) { e.error(error); return; }
                             e.profile_name.set_text(&profile.name); e.session.borrow_mut().draft = Some(profile.state); e.update_profiles();
-                            e.status.set_text(t("Arquivo carregado como rascunho. Revise as alterações antes de aplicar.", "File loaded as a draft. Review changes before applying.", "文件已加载为草稿。请核对更改后再应用。")); e.refresh();
+                            e.status.set_text(t("Arquivo carregado como rascunho. Revise as alterações antes de aplicar.", "File loaded as a draft. Review changes before applying.", "文件已加载为草稿。请核对更改后再应用。", "檔案已載入為草稿。請核對變更後再套用。")); e.refresh();
                         }
                         Err(error) => e.error(error),
                     }
@@ -1384,6 +1528,7 @@ impl Editor {
                     "Ajustes preparados. Use Aplicar alterações para gravar no teclado.",
                     "Settings staged. Use Apply changes to write them to the keyboard.",
                     "设置已暂存。点击“应用更改”写入键盘。",
+                    "設定已暫存。點選「套用變更」寫入鍵盤。",
                 ));
             }
             Some(Err(error)) => self.error(error),
@@ -1391,6 +1536,7 @@ impl Editor {
                 "Carregue uma configuração antes de editar os ajustes.",
                 "Load a configuration before editing settings.",
                 "请先加载配置再编辑设置。",
+                "請先載入設定檔再編輯設定。",
             )),
         }
     }

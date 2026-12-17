@@ -56,13 +56,23 @@ fn build(app: &gtk::Application) {
     app.set_accels_for_action("app.quit", &["<Primary>q"]);
     let menu = gio::Menu::new();
     menu.append(
-        Some(t("Encerrar aplicativo", "Quit application", "退出应用")),
+        Some(t(
+            "Encerrar aplicativo",
+            "Quit application",
+            "退出应用",
+            "結束程式",
+        )),
         Some("app.quit"),
     );
     let menu_button = gtk::MenuButton::builder()
         .icon_name("open-menu-symbolic")
         .menu_model(&menu)
-        .tooltip_text(t("Menu do aplicativo", "Application menu", "应用菜单"))
+        .tooltip_text(t(
+            "Menu do aplicativo",
+            "Application menu",
+            "应用菜单",
+            "程式選單",
+        ))
         .build();
     header.pack_end(&menu_button);
     let e = editor.clone();
@@ -73,11 +83,11 @@ fn build(app: &gtk::Application) {
             window.minimize();
             return glib::Propagation::Stop;
         }
-        if e.busy.get() { e.message(t("Aguarde a operação terminar antes de fechar.", "Wait for the operation to finish before closing.", "请等待操作完成后再关闭。")); return glib::Propagation::Stop; }
+        if e.busy.get() { e.message(t("Aguarde a operação terminar antes de fechar.", "Wait for the operation to finish before closing.", "请等待操作完成后再关闭。", "請等待操作完成後再關閉。")); return glib::Propagation::Stop; }
         if e.has_unsaved() {
-            let dialog = gtk::AlertDialog::builder().message(t("Há alterações ainda não aplicadas", "There are unapplied changes", "有尚未应用的更改"))
-                .detail(t("Você pode continuar editando e salvar um perfil, ou descartar as edições ao fechar.", "You can keep editing and save a profile, or discard the edits when closing.", "可以继续编辑并保存配置，也可以放弃修改并关闭。"))
-                .buttons([t("Continuar editando", "Keep editing", "继续编辑"), t("Descartar e fechar", "Discard and close", "放弃并关闭")]).default_button(0).cancel_button(0).build();
+            let dialog = gtk::AlertDialog::builder().message(t("Há alterações ainda não aplicadas", "There are unapplied changes", "有尚未应用的更改", "有尚未套用的變更"))
+                .detail(t("Você pode continuar editando e salvar um perfil, ou descartar as edições ao fechar.", "You can keep editing and save a profile, or discard the edits when closing.", "可以继续编辑并保存配置，也可以放弃修改并关闭。", "可以繼續編輯並儲存設定檔，也可以放棄修改並關閉。"))
+                .buttons([t("Continuar editando", "Keep editing", "继续编辑", "繼續編輯"), t("Descartar e fechar", "Discard and close", "放弃并关闭", "放棄並關閉")]).default_button(0).cancel_button(0).build();
             let parent = window.clone(); let closing = may_close.clone();
             glib::MainContext::default().spawn_local(async move {
                 if dialog.choose_future(Some(&parent)).await == Ok(1) { closing.set(true); parent.close(); }
